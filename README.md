@@ -12,7 +12,17 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory public
 
 Open [the local site](http://127.0.0.1:8000/). Stop the server with Control+C. No npm install, backend, API key or database is required.
 
-## GitHub
+## GitHub Pages
+
+This repository includes a GitHub Actions workflow that publishes the static site in `public/` whenever changes are pushed to `main`.
+
+1. In the repository on GitHub, open **Settings → Pages**.
+2. Under **Build and deployment**, choose **GitHub Actions** as the source.
+3. Push to `main` or run **Deploy to GitHub Pages** from the Actions tab.
+
+The site will be available at `https://yasindu-tech.github.io/UniScope/` after the first successful deployment. Repository visibility and Pages availability depend on the GitHub account or organization plan; for a public repository with Pages enabled, anyone can visit the site.
+
+## GitHub repository setup
 
 Unzip the archive before uploading. Keep the public folder intact.
 
