@@ -1,6 +1,8 @@
 // Sinhala display layer: templates stay in English and rendered text is swapped here.
 // shortcut: keyed on the English wording, so a reworded string shows in English until its key is updated.
 // Official names, degree titles and requirement wording are deliberately left in English.
+import { track } from "./track.js";
+
 const si = {
   // Header, footer, sources
   "Score checker": "ලකුණු පරීක්ෂකය",
@@ -31,6 +33,10 @@ const si = {
     "විශේෂ විධිවිධාන සහ පසුව සිදුවන විශේෂීකරණ වෙන්කිරීම් වෙන් වශයෙන් පරීක්ෂා කළ යුතුයි.",
   "Only saved Uni-Codes and your language choice are kept on this device.":
     "මෙම උපාංගයේ තබාගන්නේ සුරැකි Uni-Code සහ ඔබේ භාෂා තේරීම පමණි.",
+  "We count anonymous visits and button use with GoatCounter, without cookies.":
+    "GoatCounter මඟින් නිර්නාමික පිවිසීම් සහ බොත්තම් භාවිතය කුකීස් නොමැතිව ගණනය කරමු.",
+  "Your answers are never included.":
+    "ඔබේ පිළිතුරු කිසිවිටෙක ඇතුළත් නොවේ.",
   "Scores and answers stay in this tab until reset or reload.":
     "ලකුණු සහ පිළිතුරු නැවත සකසන හෝ නැවත පූරණය කරන තුරු මෙම ටැබයේ පවතී.",
   "Admission data unavailable": "ප්‍රවේශ දත්ත ලබාගත නොහැක",
@@ -469,6 +475,7 @@ function start() {
   };
   button.onclick = () => {
     set(lang === "si" ? "en" : "si");
+    if (lang === "si") track("switch-to-sinhala");
     try {
       localStorage.setItem("uniscope-lang", lang);
     } catch {}

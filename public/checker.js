@@ -2,6 +2,7 @@ import { extractSheet, readSheet } from "./sheet.js";
 import { icon } from "./icons.js";
 import { extraQuestions, needsEarlierResult } from "./finder.js";
 import { scaled } from "./technology.mjs";
+import { track } from "./track.js";
 export const el = (id) => /** @type {any} */ (document.getElementById(id));
 export const options = (choices, value = "") =>
   choices
@@ -178,6 +179,7 @@ export function checker(data, onCheck, onChange) {
     const file = e.target.files[0];
     e.target.value = "";
     if (!file) return;
+    track("scan-result-sheet");
     const controller = new AbortController();
     job = controller;
     const { signal } = controller;

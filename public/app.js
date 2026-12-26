@@ -21,6 +21,7 @@ import {
 } from "./degrees.js";
 import { bindShare, shareDialog } from "./share.js";
 import { scaled } from "./technology.mjs";
+import { track } from "./track.js";
 
 const ids = ["check", "browse", "compare", "saved"];
 const titles = {
@@ -384,6 +385,7 @@ async function start() {
         profile = input;
         report = analyse(data, input);
         district = input.district;
+        track("check-completed");
         location.hash = "results";
       },
       invalidate,
@@ -404,7 +406,7 @@ async function start() {
   el("references").innerHTML =
     `<p>${base} We check each historical intake separately. Confirm the admission district from your records, not the exam centre. The Common General Test requires 30% or an applicable earlier result. Consult §§1.2 and 1.5–1.7 for registration, attempts and evidence.</p>
  ${data.books.map((b) => "<h3>" + b.year + "</h3>" + external("UGC admissions handbook", b.release.handbook) + external(b.release.source, b.release.scores)).join("")}
- <p>${nqc} Review-only courses are absent from the Technology pathway lists. Check directly with UGC. Special provisions and later specialisation allocation require separate review.</p><p>${disclaimer}</p><p>Only saved Uni-Codes and your language choice are kept on this device. Scores and answers stay in this tab until reset or reload.</p>`;
+ <p>${nqc} Review-only courses are absent from the Technology pathway lists. Check directly with UGC. Special provisions and later specialisation allocation require separate review.</p><p>${disclaimer}</p><p>Only saved Uni-Codes and your language choice are kept on this device. Scores and answers stay in this tab until reset or reload. We count anonymous visits and button use with GoatCounter, without cookies. Your answers are never included.</p>`;
   el("menu").onclick = (e) => {
     if (e.target.closest("a")) el("menu").hidePopover?.();
   };
@@ -453,6 +455,7 @@ async function start() {
       location.replace("#check");
       return;
     }
+    if (page !== prior) track(page, false);
     el("check").href =
       profile && page !== "results" && page !== "check" ? "#results" : "#check";
     const context = page === "degree" ? origin : page;

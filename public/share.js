@@ -3,6 +3,7 @@ import { fmt, states, summary } from "./finder.js";
 import { disclaimer, general, metadata } from "./degrees.js";
 import { translate } from "./i18n.js";
 import { scaled } from "./technology.mjs";
+import { track } from "./track.js";
 
 const LIMIT = 10;
 const WIDTH = 1080,
@@ -258,6 +259,7 @@ export function bindShare(data, rows, p, sections) {
   const $ = (id) => /** @type {any} */ (document.getElementById(id));
   let url = "";
   $("shareOpen").onclick = async () => {
+    track("share-results");
     const dialog = $("share"),
       info = $("shareInfo");
     for (const id of ["shareImage", "shareSave", "shareSend"])

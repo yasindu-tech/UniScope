@@ -8,6 +8,16 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 840 } });
     page.setDefaultTimeout(3500);
     const errors = [];
+    // Stand-in for the visit counter, so tests never reach the real one.
+    await page.route("https://gc.zgo.at/**", (route) =>
+      route.fulfill({
+        contentType: "text/javascript",
+        body: `window.goatcounter = { count: (hit) => {
+          const all = JSON.parse(sessionStorage.hits || "[]");
+          sessionStorage.hits = JSON.stringify([...all, hit]);
+        } };`,
+      }),
+    );
     page.on("pageerror", (e) => errors.push(e.message));
     const check = async (selector) => {
       // The current link sits inside the closed side menu on phones.
@@ -188,6 +198,27 @@ try {
     await page.click("#language");
     assert.equal(await page.innerText("#browse"), "Degree programmes");
     assert.doesNotMatch(await page.innerText("body > main"), /[\u0d80-\u0dff]/);
+    const hits = JSON.parse(await page.evaluate(() => sessionStorage.hits));
+    const allowed = [
+      "/check",
+      "/results",
+      "/programmes",
+      "/compare",
+      "/saved",
+      "/degree",
+      "check-completed",
+      "share-results",
+      "scan-result-sheet",
+      "switch-to-sinhala",
+    ];
+    for (const hit of hits) {
+      assert.deepEqual(Object.keys(hit).sort(), ["event", "path", "title"]);
+      assert.ok(allowed.includes(hit.path), hit.path);
+      assert.equal(hit.title, hit.path.replace("/", ""));
+    }
+    const counted = new Set(hits.map((hit) => hit.path));
+    for (const path of allowed)
+      if (path !== "scan-result-sheet") assert.ok(counted.has(path), path);
     assert.deepEqual(errors, []);
     await page.close();
     console.log("Browser flow passed at " + width + "px");
