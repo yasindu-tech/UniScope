@@ -1,85 +1,87 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UniScope · Technology degree finder</title><meta name="description" content="Explore 2025/26 and 2024/25 UGC university admission cutoffs by course and district for Galle, Matara and Colombo.">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="explorer.css"><link rel="stylesheet" href="pages.css"></head><body>
-<header><div class="wrap">
-<a class="brand" href="#check"><svg width="41" height="38" viewBox="0 0 40 36" aria-hidden="true"><path d="M1 12 20 3l19 9-19 9Z" fill="#285edc"/><path fill="#183b83" d="M8 18v8q12 9 24 0v-8l-12 6Z"/><path d="m20 12 16 3v10" stroke="#16ad9e" stroke-width="2.5" fill="none"/><circle cx="36" cy="26" r="2.3" fill="#16ad9e"/></svg>UniScope</a>
-<nav aria-label="Explore"><a id="check" class="nav" href="#check">Score checker</a><a id="browse" class="nav" href="#programmes">Degree programmes</a><a id="compare" class="nav" href="#compare">Compare cutoffs</a></nav>
-<div class="actions"><button id="source" class="plain" data-icon="book">Sources</button><a id="saved" aria-label="Saved programmes" href="#saved"><span data-icon="save">Saved</span><b id="savedN">0</b></a></div>
-</div></header>
-<main>
-<section id="home" aria-labelledby="welcome">
-<div class="scene"></div>
-<div class="wrap landing">
-<div class="lead">
-<h1 id="welcome">Where could your<br><span>Z-score<svg viewBox="0 0 250 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 Q104 -8 246 9 Q96 4 4 14Z" fill="#ffbd34" stroke="#ffbd34" stroke-width="3" stroke-linejoin="round"/></svg></span> take you?</h1>
-<p>See which technology degrees match your A/L subjects and Z-score across 13 Sri Lankan universities.</p>
-</div>
-<div class="card finder">
-<form id="matchForm" autocomplete="off">
-<h2>Check your Z-score</h2>
-<div class="fields">
-<label>Admission year<span class="field" data-icon="calendar"><select id="year"><option value="2025/26">2025/26</option><option value="2024/25">2024/25</option></select></span></label>
-<label>District<span class="field" data-icon="pin"><select id="district"><option value="0">Galle</option><option value="1">Matara</option><option value="2">Colombo</option></select></span></label>
-<label>A/L stream<span class="field" data-icon="building"><select id="stream"><option value="102">Engineering Technology (ET)</option><option value="103">Biosystems Technology (BST)</option></select></span></label>
-<label>Third A/L subject<span class="field" data-icon="book"><select id="third"><option value="ICT">ICT</option><option>Mathematics</option><option>Accountancy</option><option>Agricultural Science</option><option>Art</option><option>Business Studies</option><option>Communication and Media Studies</option><option>Economics</option><option>English</option><option>Geography</option><option>Home Economics</option></select></span></label>
-<label>Z-score<span class="field" data-icon="chart"><input type="text" inputmode="decimal" id="score" placeholder="e.g. 1.5000" maxlength="10" required></span></label>
-
-</div>
-<label class="check"><input type="checkbox" id="bsc">Include BSc IT programmes</label>
-<div id="bscCheck" hidden>
-<label id="gradeWrap">Third subject grade<select id="grade"><option value="">Select grade</option><option>A</option><option>B</option><option>C</option><option>S</option></select></label>
-<label id="olWrap">O/L English and Maths<select id="ol"><option value="">Select grades</option><option value="yes">C or higher in both</option><option value="no">Below C in either</option></select></label>
-<p id="bscNote"></p>
-</div>
-<p id="invalid" role="alert" hidden>Enter a Z-score with up to four decimal places, such as 1.5000.</p>
-<button class="primary" type="submit" data-icon="search">Check score</button>
-<p class="assumption" id="assumption"></p>
-</form></div>
-</div>
-</section>
-<section id="matches" class="wrap page" aria-labelledby="total" hidden>
-<div class="row heading"><div><h1 id="total" tabindex="-1"></h1><p id="criteria"></p></div>
-<div class="actions"><button id="edit" data-icon="edit">Edit score</button><button class="plain" id="reset" data-icon="close">Clear score</button></div></div>
-<p class="caution">These matches use past district cutoffs. Admission and specialization choices depend on eligibility and available places.</p>
-<div id="results"></div>
-</section>
-<section id="catalog" class="wrap page" aria-labelledby="catalogTitle" hidden>
-<div class="row intro"><div><h1 id="catalogTitle">Degree programmes</h1><p id="subtitle" aria-live="polite"></p></div>
-<div class="search" data-icon="search"><input id="keyword" type="search" aria-label="Search universities and specializations" placeholder="Search universities or specializations"></div></div>
-<div id="filterRow"><div id="filters" role="group" aria-label="Filter programmes"></div>
-<label class="order"><span data-icon="sort">Sort</span><select aria-label="Sort programmes" id="order"><option value="az">University A–Z</option><option value="degree">Degree A–Z</option></select></label></div>
-<div id="grid"></div>
-<p class="caption">Specializations can vary by intake. Check the university’s course page for current options.</p>
-</section>
-<section id="comparison" class="wrap page" hidden>
-<div class="row heading"><h1>Compare cutoffs</h1><label class="compareYear">Admission year<select id="compareYear"><option>2025/26</option><option>2024/25</option></select></label></div>
-<div id="courses" role="group" aria-label="Choose a course"></div>
-<section class="card">
-<div class="row"><div><h2 id="courseTitle"></h2><p id="meta"></p></div>
-<div class="switch" role="group" aria-label="View cutoffs"><button id="chartBtn" data-icon="chart" aria-pressed="true">Chart</button><button id="tableBtn" data-icon="table" aria-pressed="false">Table</button></div></div>
-<div class="tools"><div id="legend" role="group" aria-label="Districts to compare"></div>
-<span id="chartYear"></span></div>
-<p id="status" role="status" hidden></p>
-<div id="viz"></div><div id="nqc" hidden></div>
-<div id="insight"></div>
-</section>
-<section class="explain"><div><h3 data-icon="book">Entry requirements</h3><p id="req"></p></div><div><h3 data-icon="info">About these cutoffs</h3>
-<p>Each value is the district minimum after A/L re-scrutiny for the selected year. Charts show all universities for the selected course, regardless of your subjects. Cutoffs change each year. Meeting a past cutoff does not guarantee admission.</p></div></section>
-</section></main>
-<footer><div class="wrap">UniScope · Independent guide to Sri Lankan university admissions <button id="guideBtn" class="plain" data-icon="book">Sources and entry rules</button></div></footer>
-<dialog id="detail" aria-labelledby="detailTitle"><div id="detailBody"></div></dialog>
-<dialog id="notes" aria-labelledby="sourceTitle">
-<div class="row"><h2 id="sourceTitle">Data source</h2><button class="plain" id="dismiss" aria-label="Close" data-icon="close"></button></div>
-<p><b>2025/26 cutoffs</b> come from the University Grants Commission’s <a href="https://1teachmore.lk/wp-content/uploads/2026/08/COP_2025_2026-ENGLISH_Final.pdf" target="_blank" rel="noopener">minimum Z-score tables</a> for the 2025 A/L examination, pages 5, 6, 8 and 9. The PDF is hosted by 1TeachMore. Figures were cross-checked against <a href="https://hirantha.me/updates/university-cutoff-marks" target="_blank" rel="noopener">Hirantha’s transcription</a>.</p>
-<p><b>2024/25 cutoffs</b> come from the <a href="https://www.ugc.ac.lk/downloads/admissions/Handbook_2025_26/student_handbook_english.pdf" target="_blank" rel="noopener">UGC Admissions Handbook 2025/26</a>, section 9, printed pages 173, 178–179 and 182–183. These tables cover the 2024 A/L examination.</p>
-<p>Both years use results after re-scrutiny. The finder applies 2025/26 subject rules to both years for comparison. It covers only the courses listed below.</p>
-<h3>General requirements</h3>
-<p>The finder assumes at least S grades in all three approved A/L subjects in one sitting within three attempts. For registration, the Common General Paper minimum is 30%. A prior qualifying mark within the allowed attempts may count. See handbook p. 9 for details.</p>
-<h3>Course guide</h3><div id="guide"></div>
-<p>Entry summaries use the 2025/26 handbook. Check the full subject, language and other requirements when applying.</p>
-<p><strong>NQC</strong> means “No Qualified Candidates”. A quota or available places may already have been filled, or no candidate may have met the requirements. NQC is excluded from calculations.</p>
-<p>Programme details link to each university’s website. Study areas and electives are examples of coursework. Departments may change options and allocation rules by intake. University names and emblems belong to their respective institutions.</p><p>Your score and grades stay on this page. Saved programmes are kept in this browser when local storage is available.</p></dialog>
-<script src="cutoffs.js"></script><script src="cutoffs26.js"></script><script src="finder.js"></script><script src="programmes.js"></script><script src="degrees.js"></script><script src="app.js"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>UniScope · Technology degree finder</title>
+    <meta
+      name="description"
+      content="Explore 2025/26 and 2024/25 UGC university admission cutoffs by course and district for all 25 Sri Lankan districts."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="explorer.css" />
+    <link rel="stylesheet" href="pages.css" />
+    <link rel="stylesheet" href="admissions.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="#check"
+          ><svg width="41" height="38" viewBox="0 0 40 36" aria-hidden="true">
+            <path d="M1 12 20 3l19 9-19 9Z" fill="#285edc" />
+            <path fill="#183b83" d="M8 18v8q12 9 24 0v-8l-12 6Z" />
+            <path
+              d="m20 12 16 3v10"
+              stroke="#16ad9e"
+              stroke-width="2.5"
+              fill="none"
+            />
+            <circle cx="36" cy="26" r="2.3" fill="#16ad9e" /></svg
+          >UniScope</a
+        >
+        <button id="language" type="button" data-no-i18n lang="si">සිංහල</button>
+        <button
+          id="menuBtn"
+          type="button"
+          popovertarget="menu"
+          aria-label="Menu"
+          data-icon="menu"
+        ></button>
+        <div id="menu" popover>
+          <button
+            id="menuClose"
+            type="button"
+            popovertarget="menu"
+            popovertargetaction="hide"
+            data-icon="close"
+          >
+            Close
+          </button>
+          <nav aria-label="Explore">
+            <a id="check" class="nav" href="#check">Score checker</a
+            ><a id="browse" class="nav" href="#programmes">Degree programmes</a
+            ><a id="compare" class="nav" href="#compare">Compare cutoffs</a>
+          </nav>
+          <div class="actions">
+            <button id="source" class="plain" data-icon="book">Sources</button
+            ><a id="saved" aria-label="Saved programmes" href="#saved"
+              ><span data-icon="save">Saved</span><b id="savedN">0</b></a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="app">
+      <div class="loading wrap" role="status">
+        Loading both admission cycles…
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        UniScope · Independent guide to Sri Lankan university admissions
+        <button id="guideBtn" class="plain" data-icon="book">
+          Sources and entry rules
+        </button>
+      </div>
+    </footer>
+    <dialog id="notes" aria-labelledby="sourceTitle">
+      <div class="row">
+        <h2 id="sourceTitle">Sources and entry rules</h2>
+        <form method="dialog"><button>Close</button></form>
+      </div>
+      <div id="references"></div>
+    </dialog>
+    <script type="module" src="i18n.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

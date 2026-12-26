@@ -1,209 +1,164 @@
-const marks={
-  "A": [
-    "logos/uoc.png",
-    "UOC",
-    "#711968"
-  ],
-  "C": [
-    "logos/usj.png",
-    "USJ",
-    "#941942"
-  ],
-  "D": [
-    "logos/uok.png",
-    "UOK",
-    "#b63522"
-  ],
-  "E": [
-    "logos/uoj.png",
-    "UOJ",
-    "#9e2524"
-  ],
-  "F": [
-    "logos/uor.png",
-    "UOR",
-    "#275197"
-  ],
-  "G": [
-    "logos/uom.png",
-    "UOM",
-    "#1c4772"
-  ],
-  "H": [
-    "logos/eusl.png",
-    "EUSL",
-    "#98442e"
-  ],
-  "J": [
-    "logos/seusl.jpg",
-    "SEUSL",
-    "#10745b"
-  ],
-  "K": [
-    "logos/rusl.png",
-    "RUSL",
-    "#a23045"
-  ],
-  "L": [
-    "logos/susl.png",
-    "SUSL",
-    "#175b54"
-  ],
-  "M": [
-    "logos/wusl.jpg",
-    "WUSL",
-    "#126264"
-  ],
-  "R": [
-    "logos/uov.png",
-    "UOV",
-    "#6b2e68"
-  ],
-  "U": [
-    "logos/uwu.jpg",
-    "UWU",
-    "#694994"
-  ]
-};
-const titles={
- '102':'Bachelor of Engineering Technology Honours',
- '103':'Bachelor of Biosystems Technology Honours',
- '104':'Bachelor of Information and Communication Technology Honours',
- '026':'Bachelor of Science Honours in Information Technology',
- '038':'Bachelor of Science in Information Technology'
-};
-const shortTitles={'102':'BET (Hons)','103':'BBST (Hons)','104':'BICT (Hons)','026':'BSc (Hons) IT','038':'BSc IT'};
-const disciplines={'102':'Engineering Technology','103':'Biosystems Technology','104':'Information & Communication Technology','026':'Information Technology','038':'Information Technology'};
-const categories=[['102','ET','Engineering Technology','gear'],['103','BST','Biosystems Technology','leaf'],['104','BICT','BICT','code'],['IT','BSc IT','BSc IT','screen'],['all','All','All','building']];
-let view='check',category='all',saved=new Set();
-try{saved=new Set(JSON.parse(localStorage.getItem('uniscope-saved')||'[]').filter(code=>Object.hasOwn(programmes,code)))}catch{}
-const courseOf=code=>code.slice(0,3);
-const schoolOf=code=>code.slice(-1);
-const cutoffOf=code=>dataset()[courseOf(code)][schoolOf(code)][+$('district').value];
-const duration=id=>id==='038'?'3 years · Honours option':'4 years';
-function emblem(k){
- const [url,ab,color]=marks[k];
- return '<span class="crest" style="--ink:'+color+'" aria-hidden="true"><span>'+ab+'</span><img referrerpolicy="no-referrer" data-crest="'+k+'" src="'+url+'" alt=""></span>';
-}
-function degreeLink(code){
- const k=schoolOf(code);
- return '<button class="unilink" data-detail="'+code+'">'+emblem(k)+names[k]+'</button>';
-}
-function saveButton(code){
- const is=saved.has(code);
- return '<button class="mark" data-save="'+code+'" aria-pressed="'+is+'" aria-label="'+(is?'Remove from saved':'Save')+' '+full(schoolOf(code))+' '+shortTitles[courseOf(code)]+'" title="'+(is?'Remove from saved':'Save programme')+'">'+icon('save')+'</button>';
-}
-function card(code){
- const [kind,text,,links]=programmes[code],areas=text.split('|'),id=courseOf(code),k=schoolOf(code);
- const query=$('keyword').value.trim().toLowerCase();
- if(query)areas.sort((a,b)=>Number(b.toLowerCase().includes(query))-Number(a.toLowerCase().includes(query)));
- const notes=areas.slice(0,2).join(' · ')+(areas.length>2?' <b>+'+(areas.length-2)+' more</b>':'');
- return '<article class="degree" data-code="'+code+'"><div class="topline">'+emblem(k)+'<div><h3>'+full(k)+'</h3><div class="uniMeta">'+shortTitles[id]+' <span>·</span> '+code+'</div></div>'+saveButton(code)+'</div>'+
- '<div class="summary"><h4>'+kind+'</h4><p>'+notes+'</p></div>'+
- '<div class="bottomline"><span class="duration">'+duration(id)+'</span><div class="links"><button data-detail="'+code+'" class="more" aria-label="View details for '+full(k)+' '+code+'">View details</button><a href="'+links[0][1]+'" aria-label="Official course page for '+full(k)+' '+code+'" target="_blank" rel="noopener noreferrer" title="Official course page">'+icon('external')+'</a></div></div></article>';
-}
-function drawDegrees(){
- $('savedN').textContent=saved.size;
- $('catalog').hidden=!['browse','saved'].includes(view);
- $('comparison').hidden=view!=='compare';
- $('home').hidden=view!=='check';
- $('matches').hidden=view!=='results';
- for(const id of ['check','compare','saved','browse']){
-  if(view===id||view==='results'&&id==='check')$(id).setAttribute('aria-current','page');
-  else $(id).removeAttribute('aria-current');
- }
- if($('catalog').hidden)return;
- $('catalogTitle').textContent=view==='saved'?'Saved programmes':'Degree programmes';
- const query=$('keyword').value.trim().toLowerCase(),sort=$('order').value;
- const matches=Object.keys(programmes).filter(code=>{
-  const id=courseOf(code),k=schoolOf(code);
-  if(view==='saved'&&!saved.has(code))return false;
-  if(category!=='all'&&(category==='IT'?!['038','026'].includes(id):id!==category))return false;
-  const data=[full(k),names[k],marks[k][1],code,titles[id],disciplines[id],shortTitles[id],courses.find(c=>c[0]===id)[1],programmes[code][1]].join(' ').toLowerCase();
-  return query.split(/\s+/).every(word=>data.includes(word));
- });
- matches.sort((a,b)=>{
-  const degree=sort==='degree'?shortTitles[courseOf(a)].localeCompare(shortTitles[courseOf(b)]):0;
-  return degree||full(schoolOf(a)).localeCompare(full(schoolOf(b)))||a.localeCompare(b);
- });
- const universities=new Set(matches.map(schoolOf)).size;
- $('subtitle').textContent=matches.length+' programme'+(matches.length===1?'':'s')+' across '+universities+(universities===1?' university':' universities');
- [...$('filters').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.category===category));
- $('grid').innerHTML=matches.length?matches.map(card).join(''):'<div class="empty"><h3>'+(view==='saved'&&!saved.size?'Your shortlist is empty':'No matching programmes')+'</h3><p>'+(view==='saved'&&!saved.size?'Select the bookmark on a programme to save it in this browser.':'Try another university, subject or specialization.')+'</p><button id="clearFilters">Browse all programmes</button></div>';
-}
-function showDegree(code,reset=true){
- const [kind,text,note,links]=programmes[code],id=courseOf(code),k=schoolOf(code),uni=full(k);
- const subject=courses.find(c=>c[0]===id);
- const applies=allowedCourses($('stream').value,$('third').value,$('bsc').checked,$('grade').value,$('ol').value).includes(id);
- const caption=view==='compare'?'See the entry requirements above.':applies?'Included for your subjects, assuming the required passes.':id==='038'||id==='026'?($('bsc').checked?'Your selected subjects or confirmed grades do not meet the BSc check.':'Enable BSc IT in the finder and enter grades to check this course.'):'Outside your selected subject combination.';
- const related=Object.keys(programmes).filter(other=>schoolOf(other)===k&&other!==code);
- const v=cutoffOf(code);
- const title=titles[id]+(kind==='Degree title'?' in '+text:'');
- const withScores=view==='results'||view==='compare';
- const scoreline=score===null||!applies||view!=='results'?'':v===null?' No published cutoff for this district.':score>=v?' Your score met the selected cutoff.':' Your score was below the selected cutoff.';
- $('detailBody').innerHTML='<div class="topline">'+emblem(k)+'<div><h3>'+uni+'</h3><div class="uniMeta">'+code+' · '+duration(id)+'</div></div>'+saveButton(code)+'<button id="closeDetail" aria-label="Close details" class="mark">'+icon('close')+'</button></div>'+
- '<h2 id="detailTitle">'+title+'</h2>'+(kind==='Degree title'?'':'<h4>'+kind+'</h4><div class="tags">'+text.split('|').map(x=>'<span>'+x+'</span>').join('')+'</div>')+'<p>'+note+'</p>'+
- '<h3>Entry requirements</h3><p>'+subject[7]+' <a target="_blank" rel="noopener" href="https://www.ugc.ac.lk/downloads/admissions/Handbook_2025_26/student_handbook_english.pdf#page='+(+subject[5]+7)+'">UGC p. '+subject[5]+'</a></p>'+
- (withScores?'<div class="elig">'+icon('info')+'<span>'+caption+scoreline+' General UGC requirements still apply.</span></div>'+
- '<h3>District cutoffs</h3><table><thead><tr><th>District</th><th>2025/26</th><th>2024/25</th></tr></thead><tbody>'+districts.map((d,i)=>'<tr class="'+(i===+$('district').value?'selectedRow':'')+'"><td>'+d+'</td><td>'+fmt(nextCutoffs[id][k][i])+'</td><td>'+fmt(cutoffs[id][k][i])+'</td></tr>').join('')+'</tbody></table>'+
- '<p class="hint">NQC means no numerical cutoff. The UGC cutoff applies to the course. Specialization selection can depend on grades and places.</p>':'')+
- '<h3>Official university links</h3><div class="official">'+links.map(([title,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+icon('external')+title+'</a>').join('')+'</div>'+
- (related.length?'<h3>Other programmes here</h3><div class="related">'+related.map(x=>'<button data-detail="'+x+'">'+shortTitles[courseOf(x)]+' · '+disciplines[courseOf(x)]+'</button>').join('')+'</div>':'');
- $('closeDetail').onclick=()=>$('detail').close();
- if(!$('detail').open)$('detail').showModal();
- if(reset){$('detail').scrollTop=0;$('closeDetail').focus({preventScroll:true})}
-}
-function route(){
- const page=location.hash.slice(1);
- const routes={programmes:'browse',saved:'saved',compare:'compare',results:score===null?'check':'results'};
- view=Object.hasOwn(routes,page)?routes[page]:'check';
- if(page==='results'&&score===null)history.replaceState(null,'','#check');
- if($('detail').open)$('detail').close();
- if($('notes').open)$('notes').close();
- document.title=({check:'Score checker',results:'Your university matches',browse:'Degree programmes',saved:'Saved programmes',compare:'Compare cutoffs'})[view]+' · UniScope';
- $('check').href=score!==null&&view!=='results'&&view!=='check'?'#results':'#check';
- if(view==='saved'||view==='browse'){category='all';$('keyword').value=''}
- refresh();
- window.scrollTo(0,0);
- if(view==='results')$('total').focus({preventScroll:true});
-}
-function initDegrees(){
+import { programmes } from "./programmes.js";
+import { icon } from "./icons.js";
+import { states, categories, fmt } from "./finder.js";
+import { scaled } from "./technology.mjs";
+import { options } from "./checker.js";
 
- document.addEventListener('error',e=>{
-  const img=e.target;if(!img.dataset?.crest)return;
-  img.remove();
- },true);
- document.addEventListener('load',e=>{
-  const img=e.target;if(img.dataset?.crest)img.parentNode?.classList.add('loaded');
- },true);
- $('filters').innerHTML=categories.map(([id,short,long,sym])=>'<button data-category="'+id+'">'+icon(sym)+'<span class="wide">'+long+'</span><span class="narrow">'+short+'</span></button>').join('');
- history.scrollRestoration='manual';
- window.addEventListener('hashchange',route);
- route();
- $('keyword').oninput=drawDegrees;
- $('order').onchange=drawDegrees;
- $('guideBtn').onclick=()=>$('notes').showModal();
- document.addEventListener('click',e=>{
-  const b=e.target.closest('button');
-  if(!b){
-   const card=e.target.closest('article[data-code]');
-   if(card&&!e.target.closest('a')&&!window.getSelection()?.toString())showDegree(card.dataset.code);
-   return;
-  }
-  if(b.dataset.category){category=b.dataset.category;drawDegrees()}
-  if(b.id==='clearFilters'){category='all';$('keyword').value='';if(view==='saved'&&!saved.size)location.hash='programmes';else drawDegrees()}
-  if(b.dataset.detail)showDegree(b.dataset.detail);
-  const code=b.dataset.save;
-  if(code){
-   if(saved.has(code))saved.delete(code);else saved.add(code);
-   try{localStorage.setItem('uniscope-saved',JSON.stringify([...saved]))}catch{}
-   drawDegrees();
-   if($('detail').open)showDegree(code,false);
-   const resultButton=$('results').querySelector('[data-save="'+code+'"]');
-   if(resultButton)resultButton.outerHTML=saveButton(code);
-   const root=$('detail').open?$('detail'):view==='results'?$('results'):$('grid');
-   root.querySelector('[data-save="'+code+'"]')?.focus({preventScroll:true});
-  }
- });
- for(const dlg of document.querySelectorAll('dialog'))dlg.onclick=e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}};
+export const disclaimer =
+  "This analysis is based on historical UGC admission cutoffs and published entry qualifications. Meeting a previous year's cutoff does not guarantee admission. Final selection is determined by the University Grants Commission of Sri Lanka.";
+export const nqc =
+  "NQC means “No Qualified Candidates”. No numerical cutoff was published. Places may have been filled or no candidate may have qualified. It never counts as zero.";
+export const base =
+  "ET or BST, Science for Technology and an approved third subject, all at S or above in one sitting.";
+export const external = (label, url) =>
+  `<a class="inline" target="_blank" rel="noopener noreferrer" href="${url}">${label} ${icon("external")}</a>`;
+const checkLabel = { pass: "Met", fail: "Not met", review: "Check needed" };
+export const general = {
+  met: "Met",
+  above: "Below cutoff",
+  nqc: "NQC",
+  no_row: "Not offered",
+  score_optional: "No score",
+  district_needed: "Select district",
+};
+const shownScore = (score) =>
+  score ? (scaled(score) / 10000).toFixed(4) : "Not entered";
+
+export function metadata(data, x) {
+  const [kind, fields, note, links] = programmes[x.code] || ["", "", "", []];
+  const [abbr, title, years, medium] = data.awards[x.code] ||
+    data.awards[x.id] || [x.id, x.course.title];
+  return {
+    name: data.schools[x.school],
+    ...data.campuses[x.school],
+    title: title + (kind === "Degree title" ? " in " + fields : ""),
+    abbr,
+    years,
+    medium,
+    kind,
+    fields,
+    note,
+    links,
+    ...data.info[x.code],
+  };
+}
+export function bookmark(code, saved) {
+  return `<button class="mark" data-save="${code}" aria-label="${saved.has(code) ? "Remove" : "Save"} ${code}" aria-pressed="${saved.has(code)}">${icon("save")}</button>`;
+}
+function identity(data, x, saved) {
+  const m = metadata(data, x);
+  return `<div class="topline"><span class="crest emblem ${x.school}" style="--ink:#1658aa"><span>${m.initials}</span><img loading="lazy" alt="" src="${m.logo}"></span><div><h3>${m.name}</h3><div class="uniMeta">${x.code} · ${m.location}</div></div>${bookmark(x.code, saved)}</div>`;
+}
+function checks(y) {
+  return (
+    '<ul class="checks">' +
+    y.checks
+      .map(
+        ({ condition, state }) =>
+          `<li>${condition}<b class="${state}">${checkLabel[state]}</b></li>`,
+      )
+      .join("") +
+    "</ul>"
+  );
+}
+function rationale(y) {
+  if (!y.off) return "Unavailable for this year";
+  if (y.state === "match")
+    return y.row.documents === "review"
+      ? "Confirm O/L certificates and general entry rules."
+      : "Check general entry rules before applying.";
+  const issue =
+    y.checks.find((c) => c.state === "fail") ||
+    y.checks.find((c) => c.state === "review");
+  if (y.row.type === "review" && y.state !== "failed")
+    return "Not named on the Technology pathway list. Confirm with UGC.";
+  return issue
+    ? (issue.state === "fail" ? "Not met · " : "Confirm · ") + issue.condition
+    : "All supplied checks passed";
+}
+export function historyGrid(x, profile) {
+  return `<div class="history"><div><b>Intake</b><b>Cutoff</b><b>Your margin</b></div>${x.years
+    .map((y) => {
+      const c = y.comparison;
+      return `<div><strong>${y.book.year}</strong><span>${c.mark ?? general[c.status]}</span><span class="${c.status === "met" ? "pass" : ""}">${fmt(c.gap10000)}${c.mark ? " · " + general[c.status] : ""}</span></div>`;
+    })
+    .join(
+      "",
+    )}</div><div class="row micro"><span>Change <b>${fmt(x.change)}</b></span><span>Your Z-score <b>${shownScore(profile.z)}</b></span></div>
+ <p class="trend">${categories[x.category]}</p>`;
+}
+function statusRows(x) {
+  return x.years
+    .map(
+      (y) =>
+        `<p class="decision ${["eligible", "match"].includes(y.state) ? "pass" : y.state === "failed" ? "fail" : y.off ? "review" : ""}">${y.book.year} · ${states[y.state]}${y.off && y.state !== "match" ? " · Subjects " + checkLabel[y.row.subjectStatus].toLowerCase() : ""}</p>`,
+    )
+    .join("");
+}
+export function card(data, x, saved, profile, origin) {
+  const m = metadata(data, x);
+  const curr = x.latest.off ? x.latest : x.years[0];
+  return `<article class="choice">${identity(data, x, saved)}<div class="award">${!profile && !x.latest.off ? '<span class="offTag">Not offered in ' + x.latest.book.year + "</span>" : ""}<strong>${x.course.title}</strong><p>${m.abbr}${m.years ? " · " + m.years + " years" : ""}</p></div>
+ ${
+   profile
+     ? historyGrid(x, profile) +
+       statusRows(x) +
+       '<p class="reason">' +
+       rationale(curr) +
+       "</p>"
+     : `<div class="preview"><b>Entry requirements</b><p>${x.course.summary === "Base triple" ? base : x.course.summary}${curr.off.testKey ? " · Practical required" : ""}</p>
+ ${m.fields ? "<b>" + m.kind + "</b><p>" + m.fields.split("|").slice(0, 3).join(" · ") + "</p>" : ""}
+ ${x.course.type === "review" ? '<p class="review">Confirm this route with UGC</p>' : ""}</div>`
+ }
+ <a class="detailsLink" href="#degree/${x.code}/${origin}">View degree details <span>→</span></a></article>`;
+}
+export function barPlot(entries) {
+  const nums = entries.map((a) => (a.value == null ? null : scaled(a.value)));
+  const lo = Math.min(0, ...nums.filter((n) => n != null)),
+    hi = Math.max(1, ...nums.filter((n) => n != null));
+  return entries
+    .map(({ label, value }, i) => {
+      const n = nums[i],
+        start = ((Math.min(n ?? 0, 0) - lo) * 100) / (hi - lo);
+      return `<div class="barRow"><b>${label}</b><div class="track"><i style="left:${start}%;width:${(Math.abs(n ?? 0) * 100) / (hi - lo)}%"></i></div><span>${value ?? "—"}</span></div>`;
+    })
+    .join("");
+}
+
+export function detail(data, rows, x, saved, profile, origin, district) {
+  const m = metadata(data, x);
+  const related = rows.filter((r) => r.school === x.school && r !== x);
+  const official = m.links.map(([label, url]) => external(label, url)).join("");
+  const fallback = "Confirm with the university";
+  return `<a class="inline" href="#${origin}">← Back to ${origin === "results" ? "opportunities" : origin}</a>
+ <article class="panel">${identity(data, x, saved)}<h1>${m.title}</h1>
+ <p>${x.course.title} · ${m.abbr} · Course ${x.id}</p>
+ <div class="facts"><p><b>Duration</b>${m.years ? m.years + " years" : fallback}</p><p><b>Medium</b>${m.medium || fallback}</p><p><b>Institution location</b>${m.location}</p></div>
+ ${m.fields ? `<h3>${m.kind}</h3><p>${m.fields.split("|").join(" · ")}</p><p>${m.note}</p>` : ""}
+ <p>Apply using ${x.code}. Study areas and later specialisations do not have separate cutoffs. Check the teaching campus and current options with the institution.</p>
+ <p><b>Faculty</b> · ${m.faculty || fallback}</p>
+ <p><b>Career pathways</b> · ${m.careers || "No verified examples listed. Check the institution’s programme guide."}</p>
+ <div class="outlinks">${external("University website", m.site)} ${official}</div></article>
+ <div class="panel"><div class="row"><h2>District cutoffs</h2><label>District <select id="detailDistrict">${options([["", "Choose district"], ...data.districts], district)}</select></label></div>
+ ${barPlot(x.years.map((y) => ({ label: y.book.year, value: y.comparison.mark })))}
+ ${profile ? historyGrid(x, profile) : x.years.map((y) => "<p>" + y.book.year + " · " + (y.comparison.mark ?? general[y.comparison.status]) + "</p>").join("")}
+ <p class="micro">${nqc} A dash in the chart means no numerical comparison is available.</p></div>
+ <h2>Entry qualifications</h2><p>${base} Check O/L evidence deadlines and the separate university test notices where applicable.</p>
+ <div class="twins">${x.years
+   .map(
+     (
+       y,
+     ) => `<article class="panel"><h3>${y.book.year} · ${y.off ? (profile ? states[y.state] : "Requirements") : "Not offered"}</h3>
+ ${
+   y.off
+     ? `<p>${y.course.summary}. ${y.course.note}</p><p>${y.off.testKey === "sports-common" ? "Common sports practical required" : y.off.testKey ? "Separate aptitude test required" : "No practical listed"}.</p>
+ ${profile ? checks(y) : "<p>Use the score checker for a personalised checklist.</p>"}
+ ${external("UGC handbook · pp. " + y.course.pages.join(", "), y.book.release.handbook)}
+ ${external("Cutoff source · p. " + y.off.sourcePage + ", col. " + y.off.column, y.book.release.scores)}`
+     : "<p>This code is absent from the intake list.</p>"
+ }</article>`,
+   )
+   .join("")}</div>
+ <p class="notice">${disclaimer}</p>
+ ${related.length ? "<h2>Also at this institution</h2>" + related.map((r) => `<a class="inline" href="#degree/${r.code}/${origin}">${r.code} · ${r.course.title} →</a>`).join("") : ""}`;
 }

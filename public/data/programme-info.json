@@ -1,0 +1,252 @@
+{
+  "102C": {
+    "faculty": "Faculty of Technology"
+  },
+  "102A": {
+    "faculty": "Faculty of Technology"
+  },
+  "102D": {
+    "faculty": "Faculty of Computing and Technology"
+  },
+  "102F": {
+    "faculty": "Faculty of Technology",
+    "medium": "English"
+  },
+  "102M": {
+    "faculty": "Faculty of Technology"
+  },
+  "102U": {
+    "faculty": "Faculty of Technological Studies"
+  },
+  "102L": {
+    "faculty": "Faculty of Technology",
+    "medium": "English"
+  },
+  "102E": {
+    "faculty": "Faculty of Technology",
+    "careers": "Manufacturing operations and industrial consulting"
+  },
+  "102K": {
+    "faculty": "Faculty of Technology",
+    "medium": "English"
+  },
+  "103C": {
+    "faculty": "Faculty of Technology"
+  },
+  "103A": {
+    "faculty": "Faculty of Technology"
+  },
+  "103D": {
+    "faculty": "Faculty of Computing and Technology",
+    "medium": "English",
+    "careers": "Biosystems industries in Sri Lanka and abroad"
+  },
+  "103E": {
+    "faculty": "Faculty of Technology"
+  },
+  "103F": {
+    "faculty": "Faculty of Technology",
+    "medium": "English"
+  },
+  "103H": {
+    "faculty": "Faculty of Technology",
+    "medium": "English"
+  },
+  "103J": {
+    "faculty": "Faculty of Technology"
+  },
+  "103K": {
+    "faculty": "Faculty of Technology",
+    "medium": "English"
+  },
+  "103L": {
+    "faculty": "Faculty of Technology",
+    "medium": "English"
+  },
+  "103M": {
+    "faculty": "Faculty of Agriculture and Plantation Management"
+  },
+  "103U": {
+    "faculty": "Faculty of Technological Studies"
+  },
+  "104C": {
+    "faculty": "Faculty of Technology"
+  },
+  "104A": {
+    "faculty": "Faculty of Technology"
+  },
+  "104D": {
+    "faculty": "Faculty of Computing and Technology"
+  },
+  "104F": {
+    "faculty": "Faculty of Technology",
+    "medium": "English"
+  },
+  "104H": {
+    "faculty": "Faculty of Technology"
+  },
+  "104J": {
+    "faculty": "Faculty of Technology",
+    "careers": "Research and development and commercial application development"
+  },
+  "104K": {
+    "faculty": "Faculty of Technology",
+    "medium": "English"
+  },
+  "104R": {
+    "faculty": "Faculty of Technological Studies",
+    "medium": "English"
+  },
+  "104U": {
+    "faculty": "Faculty of Technological Studies"
+  },
+  "026G": {
+    "faculty": "Faculty of Information Technology",
+    "medium": "English"
+  },
+  "038K": {
+    "faculty": "Faculty of Applied Sciences",
+    "careers": "Entry-level IT work, with research options after further study"
+  },
+  "038R": {
+    "faculty": "Faculty of Applied Science"
+  },
+  "075U": {
+    "links": [
+      [
+        "Programme information",
+        "https://fas.uwu.ac.lk/industrial-information-technology/"
+      ]
+    ],
+    "faculty": "Faculty of Applied Sciences"
+  },
+  "024G": {
+    "links": [
+      [
+        "Programme information",
+        "https://uom.lk/design/courses/honours-degree-b-des"
+      ]
+    ]
+  },
+  "114U": {
+    "links": [
+      [
+        "Programme information",
+        "https://www.uwu.ac.lk/dpa/hrd-overview/"
+      ]
+    ]
+  },
+  "034G": {
+    "links": [
+      [
+        "Programme information",
+        "https://www.uom.lk/textile/courses/undergraduate/bdesign"
+      ]
+    ]
+  },
+  "101R": {
+    "links": [
+      [
+        "Honours pathway",
+        "https://fbs.vau.ac.lk/pm/bbm-honours-in-project-management/"
+      ]
+    ],
+    "faculty": "Faculty of Business Studies"
+  },
+  "134C": {
+    "links": [
+      [
+        "Programme information",
+        "https://fhss.sjp.ac.lk/mct/bachelor-of-arts-honours-in-creative-music-technology-and-production/"
+      ]
+    ],
+    "faculty": "Faculty of Humanities and Social Sciences"
+  },
+  "137A": {
+    "links": [
+      [
+        "Programme information",
+        "https://edu.cmb.ac.lk/details-b-ed-hons-in-primary-education/"
+      ]
+    ],
+    "faculty": "Faculty of Education"
+  },
+  "096L": {
+    "links": [
+      [
+        "Programme information",
+        "https://www.sab.ac.lk/computing/undergraduate/bsc-is-about"
+      ]
+    ],
+    "faculty": "Faculty of Computing"
+  },
+  "096C": {
+    "links": [
+      [
+        "Programme information",
+        "https://computing.sjp.ac.lk/index.php/bachelor-of-computing-honours-in-information-systems/"
+      ]
+    ],
+    "faculty": "Faculty of Computing"
+  },
+  "081L": {
+    "links": [
+      [
+        "Department",
+        "https://www.sab.ac.lk/app/sport-sciences-and-physical-education"
+      ]
+    ],
+    "faculty": "Faculty of Applied Sciences"
+  },
+  "082L": {
+    "links": [
+      [
+        "Department",
+        "https://www.sab.ac.lk/app/sport-sciences-and-physical-education"
+      ]
+    ],
+    "faculty": "Faculty of Applied Sciences"
+  },
+  "124P": {
+    "links": [
+      [
+        "Programme information",
+        "https://gwu.ac.lk/index.php/component/sppagebuilder/?id=123&view=page"
+      ]
+    ]
+  },
+  "096T": {
+    "faculty": "University of Colombo School of Computing",
+    "careers": "Business analysis, application development and IT operations",
+    "links": [
+      [
+        "Programme information",
+        "https://ucsc.cmb.ac.lk/ug-information-systems/"
+      ]
+    ]
+  },
+  "079J": {
+    "links": [
+      [
+        "Department of Management and IT",
+        "https://dmit.seu.ac.lk/"
+      ]
+    ]
+  },
+  "082C": {
+    "links": [
+      [
+        "Programme overview",
+        "https://science.sjp.ac.lk/sports/courses/bschonsssm/overview/"
+      ]
+    ]
+  },
+  "141D": {
+    "links": [
+      [
+        "Sports science unit",
+        "https://science.kln.ac.lk/tunits/sports/index.php/pages"
+      ]
+    ]
+  }
+}

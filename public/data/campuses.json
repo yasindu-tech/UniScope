@@ -1,0 +1,110 @@
+{
+  "A": {
+    "logo": "logos/uoc.png",
+    "initials": "UOC",
+    "location": "Colombo",
+    "site": "https://cmb.ac.lk/"
+  },
+  "C": {
+    "logo": "logos/usj.png",
+    "initials": "USJ",
+    "location": "Nugegoda",
+    "site": "https://sjp.ac.lk/"
+  },
+  "D": {
+    "logo": "logos/uok.png",
+    "initials": "UOK",
+    "location": "Kelaniya",
+    "site": "https://kln.ac.lk/"
+  },
+  "E": {
+    "logo": "logos/uoj.png",
+    "initials": "UOJ",
+    "location": "Jaffna",
+    "site": "https://jfn.ac.lk/"
+  },
+  "F": {
+    "logo": "logos/uor.png",
+    "initials": "UOR",
+    "location": "Matara",
+    "site": "https://ruh.ac.lk/"
+  },
+  "G": {
+    "logo": "logos/uom.png",
+    "initials": "UOM",
+    "location": "Moratuwa",
+    "site": "https://uom.lk/"
+  },
+  "H": {
+    "logo": "logos/eusl.png",
+    "initials": "EUSL",
+    "location": "Chenkalady",
+    "site": "https://esn.ac.lk/"
+  },
+  "J": {
+    "logo": "logos/seusl.jpg",
+    "initials": "SEUSL",
+    "location": "Oluvil",
+    "site": "https://seusl.ac.lk/"
+  },
+  "K": {
+    "logo": "logos/rusl.png",
+    "initials": "RUSL",
+    "location": "Mihintale",
+    "site": "https://rjt.ac.lk/"
+  },
+  "L": {
+    "logo": "logos/susl.png",
+    "initials": "SUSL",
+    "location": "Belihuloya",
+    "site": "https://sab.ac.lk/"
+  },
+  "M": {
+    "logo": "logos/wusl.jpg",
+    "initials": "WUSL",
+    "location": "Kuliyapitiya",
+    "site": "https://wyb.ac.lk/"
+  },
+  "P": {
+    "logo": "logos/gwu.png",
+    "initials": "GWU",
+    "location": "Yakkala",
+    "site": "https://gwu.ac.lk/"
+  },
+  "R": {
+    "logo": "logos/uov.png",
+    "initials": "UOV",
+    "location": "Vavuniya",
+    "site": "https://vau.ac.lk/"
+  },
+  "T": {
+    "logo": "logos/ucsc.png",
+    "initials": "UCSC",
+    "location": "Colombo",
+    "site": "https://ucsc.cmb.ac.lk/"
+  },
+  "U": {
+    "logo": "logos/uwu.jpg",
+    "initials": "UWU",
+    "location": "Badulla",
+    "site": "https://uwu.ac.lk/"
+  },
+  "W": {
+    "logo": "logos/eusl.png",
+    "initials": "EUSL",
+    "location": "Trincomalee",
+    "site": "https://www.trinco.esn.ac.lk/"
+  },
+  "Y": {
+    "logo": "logos/svias.png",
+    "initials": "SVIAS",
+    "location": "Batticaloa",
+    "site": "https://www.svias.esn.ac.lk/"
+  },
+  "Z": {
+    "logo": "logos/vpa.png",
+    "initials": "VPA",
+    "location": "Colombo",
+    "site": "https://vpa.ac.lk/"
+  }
+}

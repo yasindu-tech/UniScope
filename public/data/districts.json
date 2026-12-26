@@ -1,0 +1,53 @@
+{
+  "order": [
+    "Colombo",
+    "Gampaha",
+    "Kalutara",
+    "Matale",
+    "Kandy",
+    "Nuwara Eliya",
+    "Galle",
+    "Matara",
+    "Hambantota",
+    "Jaffna",
+    "Kilinochchi",
+    "Mannar",
+    "Mullaitivu",
+    "Vavuniya",
+    "Trincomalee",
+    "Batticaloa",
+    "Ampara",
+    "Puttalam",
+    "Kurunegala",
+    "Anuradhapura",
+    "Polonnaruwa",
+    "Badulla",
+    "Monaragala",
+    "Kegalle",
+    "Ratnapura"
+  ],
+  "additionalQuotaDistricts": [
+    "Nuwara Eliya",
+    "Hambantota",
+    "Jaffna",
+    "Kilinochchi",
+    "Mannar",
+    "Mullaitivu",
+    "Vavuniya",
+    "Trincomalee",
+    "Batticaloa",
+    "Ampara",
+    "Puttalam",
+    "Anuradhapura",
+    "Polonnaruwa",
+    "Badulla",
+    "Monaragala",
+    "Ratnapura"
+  ],
+  "aliases": {
+    "Moneragala": "Monaragala",
+    "Nuwara-Eliya": "Nuwara Eliya",
+    "Rathnapura": "Ratnapura",
+    "Mullaittivu": "Mullaitivu"
+  }
+}

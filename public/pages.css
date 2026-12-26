@@ -7,14 +7,6 @@ header .wrap{gap:clamp(22px,4vw,60px)}
 .nav[aria-current]:after{content:"";height:3px;background:#68caf8;position:absolute;inset:auto 0 0;border-radius:2px}
 #saved[aria-current]{background:#2c4a72}
 body:before{background:linear-gradient(#dff2ff,#f5f8fc)}
-#home{position:relative;isolation:isolate;background:#d9f1ff;overflow:hidden}
-.scene{position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,#eaf8ff 0%,#d9f1ff 35%,#d9f1ffed 39%,#d9f1ff00 53%),url('campus.webp') left bottom / 100% auto no-repeat}
-.landing{min-height:clamp(712px,calc(100svh - 72px),970px);display:grid;grid-template-columns:1fr minmax(385px,39%);gap:4%;align-items:start;padding:clamp(32px,5vh,68px) 0}
-.lead{padding-top:clamp(20px,4.8vh,65px)}
-.lead h1{font-size:clamp(3rem,5.05vw,4.55rem);letter-spacing:-.059em;line-height:1.055;margin:0 0 25px;font-weight:780}
-.lead span{position:relative;color:#115acc;display:inline-block}
-.lead svg{position:absolute;width:98%;left:0;bottom:-.1em;height:.2em}
-.lead p{max-width:490px;font-size:clamp(1.03rem,1.4vw,1.22rem);line-height:1.53;color:#294867;letter-spacing:-.012em}
 .finder{align-self:center;margin:0;border:none;padding:30px 34px 23px;border-radius:24px;box-shadow:0 18px 54px #00285825,0 3px 9px #0c41700a}
 .finder h2{font-size:1.63rem;margin-bottom:22px}
 .fields{grid-template-columns:minmax(0,1fr);gap:15px;margin:0 0 17px}
@@ -70,7 +62,6 @@ nav{gap:18px}
 header .wrap{gap:21px}
 .nav,#saved{font-size:.91rem}
 .finder{padding:25px 24px 21px}
-.lead h1{font-size:5vw}
 .matchesGrid{column-gap:14px}
 .matchCourse{margin:0 17px}
 .university .topline{padding:18px 17px}
@@ -82,21 +73,11 @@ header .wrap{gap:21px}
 header .wrap{gap:12px}
 #saved{padding:8px}
 nav{gap:12px}
-.landing{grid-template-columns:1fr 365px;gap:2.6%}
-.scene{background-size:100% 100%,115% auto}
-.lead h1{font-size:4.65vw}
-.lead p{max-width:94%}
 .matchFoot>div{align-items:start;flex-direction:column}
 }
 @media(max-width:830px){
-header .wrap{height:auto;display:grid;grid-template-columns:1fr auto;gap:0;padding-top:9px}
-nav{grid-area:2/1/3/3;height:46px;margin:0;justify-content:flex-start;gap:26px}
-.landing{display:block;padding:0 0 22px}
-.lead{position:relative;text-align:center;padding:28px 0 clamp(135px,36vw,228px)}
-.lead h1{font-size:clamp(2rem,7.8vw,3.15rem);margin:0 0 15px}
-.lead p{font-size:1rem;max-width:445px;margin:0 auto}
-.scene{background:none}
-.lead:before{content:"";position:absolute;inset:0 calc((100% - 100vw) / 2) -48px;z-index:-1;background:linear-gradient(#eaf8ff,#d9f1ff calc(100% - min(44vw,280px)),#d9f1ff00 calc(100% - min(35vw,213px))),url('campus.webp') 15% bottom / clamp(100%,138vw,802px) auto no-repeat}
+header .wrap{height:auto;display:grid;grid-template-columns:1fr auto auto;gap:0;padding-top:9px}
+nav{grid-area:2/1/3/4;height:46px;margin:0;justify-content:flex-start;gap:26px}
 .finder{max-width:520px;margin:auto;border-radius:19px;box-shadow:0 5px 23px #0f46711f}
 .page,#matches{padding-top:27px}
 #matches .heading{align-items:start;flex-direction:column;gap:14px}
@@ -114,7 +95,6 @@ nav{justify-content:space-between;gap:4px}
 .fields{gap:13px}
 .field select,.fields #score{padding-left:37px}
 .field svg{left:11px}
-.lead p{font-size:.95rem;max-width:360px}
 .heading{flex-direction:column;gap:12px;margin-bottom:16px}
 .compareYear select{height:39px}
 .matchesGrid{margin:18px 0 4px}
@@ -130,26 +110,13 @@ nav{justify-content:space-between;gap:4px}
 .duration{font-size:.82rem}
 #detail .topline h3{overflow-wrap:anywhere}
 }
-@media(max-width:365px){.nav{font-size:.69rem}.finder{padding-inline:13px}.lead h1{font-size:1.88rem}.field select{font-size:.93rem}}
+@media(max-width:365px){.nav{font-size:.69rem}.finder{padding-inline:13px}.field select{font-size:.93rem}}
 
 
-@media(min-width:1550px){
-.scene{background-size:100% 100%,max(100%,1550px) auto;background-position:0 bottom}
-}
-@media(min-aspect-ratio:2/1) and (min-width:1550px){
-.scene{background-size:100% 100%,auto 119%;background-position:left bottom;background-color:#d9f1ff;mask-image:linear-gradient(to right,black 54%,transparent 84%)}
-}
-@media(min-width:831px) and (max-width:960px){
-.lead{padding-top:12px}
-}
 @media(min-width:831px) and (max-height:780px){
-.landing{padding:22px 0;min-height:calc(100svh - 72px)}
-.lead{padding-top:24px}
 .finder{padding-block:22px 18px}
 .finder h2{margin-bottom:16px}
 .fields{gap:12px}
-.lead h1{font-size:min(4.8vw,4rem);margin-bottom:20px}
-.lead p{font-size:1.07rem}
 }
 @media(max-width:620px){
 #matches .actions{gap:10px}

@@ -1,0 +1,23 @@
+{
+  "name": "uniscope",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.1",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tesseract.js": "^6.0.1",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "test": "node docs/uniscope-technology/reference/test.mjs && node --test tests/*.test.js",
+    "lint": "eslint public/*.js public/*.mjs tests/*.js build.js",
+    "typecheck": "tsc --noEmit --allowJs --checkJs --target es2022 --module nodenext --skipLibCheck public/*.js public/*.mjs",
+    "build": "node build.js",
+    "browser": "node tests/browser.js",
+    "ocr": "node tests/ocr.js"
+  },
+  "version": "1.0.0"
+}

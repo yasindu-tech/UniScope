@@ -1,76 +1,49 @@
 # UniScope
 
-A static Sri Lankan university programme explorer for technology students. This version covers Galle, Matara and Colombo, with two years of district cutoffs. The score checker applies the 2025/26 entry rules to both years. A historical match is a guide and does not guarantee admission.
+UniScope is a static admissions guide for Sri Lankan A/L Technology students. It compares the same ET or BST profile against two historical intakes, using each release’s own entry rules. No student information is sent to a server. A bookmark contains only a four-character Uni-Code in local storage.
 
-## Local preview
+## Run locally
 
-Open `public/index.html` in a browser or run this from the folder containing this README.
-
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory public
-```
-
-Open [the local site](http://127.0.0.1:8000/). Stop the server with Control+C. No npm install, backend, API key or database is required.
-
-## GitHub Pages
-
-This repository includes a GitHub Actions workflow that publishes the static site in `public/` whenever changes are pushed to `main`.
-
-1. In the repository on GitHub, open **Settings → Pages**.
-2. Under **Build and deployment**, choose **GitHub Actions** as the source.
-3. Push to `main` or run **Deploy to GitHub Pages** from the Actions tab.
-
-The site will be available at `https://yasindu-tech.github.io/UniScope/` after the first successful deployment. Repository visibility and Pages availability depend on the GitHub account or organization plan; for a public repository with Pages enabled, anyone can visit the site.
-
-## GitHub repository setup
-
-Unzip the archive before uploading. Keep the public folder intact.
-
-- **New repository** — Create an empty repository at [github.com/new](https://github.com/new). On the empty repository page, choose the link to upload an existing file. Drag in the contents of the UniScope folder, including the public folder, vercel.json, README.md and emblem-sources.json. Commit the upload.
-- **Existing repository with other files** — Keep this project in a separate folder named UniScope. Use Add file → Upload files to upload that folder in a new branch. Review and merge the pull request. Choose UniScope as the Vercel root directory.
-- **Existing standalone UniScope repository** — Compare the contents before replacing anything. Work on a branch and merge after checking the preview. If that repository already has Vercel settings, check them against the values below.
-
-### Terminal alternative for a new, empty repository
-
-Open Terminal in the unzipped UniScope folder. Replace YOUR-USERNAME and uniscope with the actual repository owner and name. Use your usual GitHub authentication.
+Serve the public directory over HTTP so the browser can load ES modules and JSON.
 
 ```sh
-git init -b main
-git add .
-git commit -m "Add UniScope score checker and programme explorer"
-git remote add origin https://github.com/YOUR-USERNAME/uniscope.git
-git push -u origin main
+python3 -m http.server 8041 --bind 127.0.0.1 --directory public
 ```
 
-## Vercel
+Open [UniScope](http://127.0.0.1:8041/). The student checker, [programme catalogue](http://127.0.0.1:8041/#programmes), [saved list](http://127.0.0.1:8041/#saved) and [district comparison](http://127.0.0.1:8041/#compare) share the same data. No API keys or runtime packages are needed.
 
-1. Open [Vercel New Project](https://vercel.com/new), connect GitHub and grant access to the chosen repository.
-2. Import the repository. Choose the root containing vercel.json. For a standalone project, leave the default root. If you uploaded the whole UniScope folder, select that folder.
-3. Use the **Other** framework preset and leave the build command empty. If necessary, enable the build command override and clear the field. The output directory is **public**, as configured in vercel.json. No environment variables are required.
-4. Deploy. Open the production link and check the following before sharing it with students.
+## Optional result-sheet import
 
-## Quick verification
+Use Upload result sheet on Step 1 with a clear upright English PNG, WebP or JPEG image up to 12 MB. The first scan loads the bundled Tesseract.js worker and English recognition model from this site. No cloud account, API key or image upload to a server is needed. The scanner reads labelled values, ignores personal identifiers and never stores the image or raw text. Verify the suggested readings before applying them. Applying a scan replaces the current answers, but keeps the chosen district when the sheet shows none. Missing or unclear fields need manual entry. Check the admission district separately if the slip shows only a district rank.
 
-- Select 2025/26, Galle, Engineering Technology, ICT and 1.6004. Leave BSc IT unchecked. Expect six university cards and nine cutoffs met, including an exact ET match at Ruhuna.
-- Open a degree, verify the university emblem and check the official links. Save a programme and reload the Saved page.
-- Reload /#programmes and /#compare. Check the district table and switch years. These are hash routes and require no rewrite rules.
+## Build and verify
 
-The score stays in the current page session. Bookmarks are local to a browser and origin. Existing bookmarks on the previous site do not transfer automatically. Future changes should be committed to the GitHub repository connected to Vercel. The earlier hosted copy is separate.
+Use Node 22 or newer. The browser check needs Chromium and starts its own loopback server.
 
-## Files
+```sh
+npm ci
+npm run build
+npm run lint
+npm run typecheck
+npm test
+npx playwright install chromium
+npm run browser
+npm run ocr
+```
 
-| File | Purpose |
-| --- | --- |
-| public/index.html | Page structure, inputs and source notes |
-| public/style.css, public/explorer.css, public/pages.css | Layout and responsive styling |
-| public/app.js | Shared course definitions and district charts |
-| public/finder.js | Subject checks, score comparisons and results |
-| public/degrees.js | Programme cards, detail dialogs, navigation and bookmarks |
-| public/programmes.js | Study areas, specializations and university links |
-| public/cutoffs.js, public/cutoffs26.js | 2024/25 and 2025/26 cutoff data |
-| public/logos, emblem-sources.json | University emblems and their sources |
-| public/campus.webp | Homepage illustration |
+The build validates the release pair, the offering keys, emblem assets and cutoff coverage, then emits the browser data files and the pure reference evaluator into public/. Vercel uses the Other preset, npm run build and the public output directory. The GitHub Pages workflow uploads public/ directly, so commit regenerated files together with source changes. Nested routes use hashes. Deployment is separate from local verification.
 
-University emblems belong to their respective institutions. UniScope is independent. Use the Sources panel for admission references and check official rules before applying.
+## How to review the results
 
-[GitHub file upload guide](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository) · [Vercel static build settings](https://vercel.com/docs/builds/configure-a-build)
+Try Galle, ET, ICT, 1.6004 and S for all three A/L grades. Enter 30 for the Common General Test and choose Check My Opportunities. Filter to Technology only. There are 18 choices, 9 meeting the latest numerical minimum. Search for 102F to see equality against the 2025/26 minimum. Scores are compared as integer ten-thousandths. A blank score, a missing district, NQC and an absent Uni-Code have distinct meanings.
+
+The two-step form checks subject matches. Attempt history, registration restrictions, certificates and practical tests remain unconfirmed. The latest cutoff count includes programmes meeting both. A missing test or document does not count as a confirmed match. A fourth attempt or a subject failure cannot be overridden by the score. The exam cycle is simulated for each historical replay. Actual exam dates, admission eligibility and special provisions require official verification.
+
+## Data and maintenance
+
+- [Research handoff](docs/uniscope-technology/START-HERE.md), [course analysis](docs/uniscope-technology/Technology-Analysis.md) and [district tables](docs/uniscope-technology/District-Cutoffs.md) are preserved as provided. The app always displays both intakes together.
+- Add each verified cycle under docs/uniscope-technology/data and register its source URLs in public/data/releases.json. public/finder.js uses the two most recent exam years. Never reassign a historical Uni-Code. Refresh coverage counts and tests when adding an intake.
+- public/checker.js collects the profile. public/technology.mjs is copied from the reference implementation. public/finder.js combines independent evaluations, and public/app.js supplies navigation, filters and comparison views.
+- public/degrees.js joins public/programmes.js and public/data/programme-info.json by exact Uni-Code. public/data/awards.json uses handbook course data with institution overrides. The institution locations in public/data/campuses.json refer to the handbook directory, not necessarily the teaching site. See the [2024/25 handbook](https://www.ugc.ac.lk/downloads/admissions/Handbook_2024_25/student_handbook_english.pdf) and [2025/26 handbook](https://www.ugc.ac.lk/downloads/admissions/Handbook_2025_26/student_handbook_english.pdf) for course pages. Individual university references appear in the degree view. Emblem origins are listed in emblem-sources.json. Trincomalee uses its parent university emblem.
+- The 2024/25 release has 66 choices and the 2025/26 release has 60. The union is 67 Uni-Codes across 18 institutions. Codes 029W, 070E, 072Y and 085Z remain outside confirmed matches. The earlier 082D and later 141D have separate histories. 121P–126P are earlier-only records.
+- Faculty, teaching medium, degree links, detailed career examples and specialisations have uneven source coverage. Confirm any missing details with the institution. The comparison is historical and admission decisions remain with the UGC.

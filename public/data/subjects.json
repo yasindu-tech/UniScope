@@ -1,0 +1,99 @@
+{
+  "main": [
+    "et",
+    "bst"
+  ],
+  "required": "sft",
+  "third": [
+    "econ",
+    "geo",
+    "home",
+    "eng",
+    "media",
+    "ict",
+    "art",
+    "bus",
+    "ag",
+    "acc",
+    "math"
+  ],
+  "al": {
+    "et": {
+      "label": "Engineering Technology",
+      "examCode": "65"
+    },
+    "bst": {
+      "label": "Biosystems Technology",
+      "examCode": "66"
+    },
+    "sft": {
+      "label": "Science for Technology",
+      "examCode": "67"
+    },
+    "econ": {
+      "label": "Economics",
+      "examCode": "21"
+    },
+    "geo": {
+      "label": "Geography",
+      "examCode": "22"
+    },
+    "home": {
+      "label": "Home Economics",
+      "examCode": "28"
+    },
+    "eng": {
+      "label": "English",
+      "examCode": "73"
+    },
+    "media": {
+      "label": "Communication and Media Studies",
+      "examCode": "29"
+    },
+    "ict": {
+      "label": "Information and Communication Technology",
+      "examCode": "20"
+    },
+    "art": {
+      "label": "Art",
+      "examCode": "51"
+    },
+    "bus": {
+      "label": "Business Studies",
+      "examCode": "32"
+    },
+    "ag": {
+      "label": "Agricultural Science",
+      "examCode": "08"
+    },
+    "acc": {
+      "label": "Accounting",
+      "examCode": "33"
+    },
+    "math": {
+      "label": "Mathematics",
+      "examCode": "07"
+    }
+  },
+  "ol": {
+    "eng": "English",
+    "math": "Mathematics",
+    "sci": "Science",
+    "sin": "Sinhala Language and Literature"
+  },
+  "aliases": {
+    "Accountancy": "acc",
+    "Accounting": "acc",
+    "ICT": "ict",
+    "ET": "et",
+    "BST": "bst",
+    "SFT": "sft",
+    "Communication & Media Studies": "media",
+    "Information & Communication Technology": "ict"
+  },
+  "exclude": [
+    "12 Common General Test",
+    "13 General English",
+    "General Information Technology (GIT)"
+  ]
+}

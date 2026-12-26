@@ -1,102 +1,259 @@
-function dataset(){
- return $(view==='compare'?'compareYear':'year').value==='2025/26'?nextCutoffs:cutoffs;
-}
-function allowedCourses(stream,subject,include,grade,ol){
- const ids=[stream];
- if(subject==='ICT')ids.push('104');
- if(include&&['A','B','C'].includes(grade)){
-  if(subject==='ICT'&&ol==='yes')ids.push('038');
-  if(subject==='Mathematics')ids.push('026');
- }
- return ids;
-}
-function optionsFor(ids,year,idx,mark){
- const data=year==='2025/26'?nextCutoffs:cutoffs;
- const other=data===cutoffs?nextCutoffs:cutoffs;
- return ids.flatMap(id=>Object.entries(data[id]).map(([k,values])=>{
-  const value=values[idx];
-  return {k,id,value,other:other[id][k][idx],diff:value===null?null:Math.round(mark*10000)-Math.round(value*10000)};
- })).sort((a,b)=>(b.value??-Infinity)-(a.value??-Infinity)||a.id.localeCompare(b.id));
-}
-function setupFinder(){
- const form=$('matchForm');
- function sync(){
-  const include=$('bsc').checked,third=$('third').value,isICT=third==='ICT',math=third==='Mathematics';
-  $('bscCheck').hidden=!include;
-  $('gradeWrap').hidden=!(math||isICT);
-  $('olWrap').hidden=!isICT;
-  const current=allowedCourses($('stream').value,third,include,$('grade').value,$('ol').value);
-  const credit=['A','B','C'].includes($('grade').value);
-  const rule=isICT?'Rajarata and Vavuniya (038) require at least C in A/L ICT and O/L credits in both English and Maths. Moratuwa IT does not accept this subject combination.':math?'Moratuwa IT (026) requires at least C in A/L Mathematics for this combination. Mathematics alone does not meet the subject rule for 038.':'Neither BSc IT route accepts this subject combination. Choose ICT or Mathematics only if you took that subject.';
-  const qualified=current.includes('038')||current.includes('026');
-  const check=qualified?'BSc IT included. ':!math&&!isICT?'':!$('grade').value||isICT&&credit&&!$('ol').value?'BSc IT excluded until grades are confirmed. ':'BSc IT excluded. ';
-  $('bscNote').textContent=check+rule;
-  $('assumption').textContent='Assumes A/L passes in '+($('stream').value==='102'?'ET':'BST')+', Science for Technology and '+third+'. '+(isICT?'Includes BICT.':'BICT requires ICT.')+'';
-  return current;
- }
- function results(){
-  const ids=sync(),idx=Number($('district').value),year=$('year').value;
+import { evaluate, scaled, compare } from "./technology.mjs";
 
-  if(score===null)return;
-  const options=optionsFor(ids,year,idx,score),met=options.filter(x=>x.diff!==null&&x.diff>=0),above=options.filter(x=>x.diff!==null&&x.diff<0).reverse(),nqc=options.filter(x=>x.diff===null);
-  const count=new Set(met.map(x=>x.k)).size;
-  const label={'102':'ET','103':'BST','104':'BICT','038':'BSc IT (ICT)','026':'Moratuwa IT'};
-  $('total').textContent=count?count+(count===1?' university match':' university matches'):'No cutoffs met';
-  $('criteria').textContent=districts[idx]+' · '+year+' · Z-score '+fmt(score)+' · '+ids.map(id=>label[id]).join(' + ')+' · '+met.length+' '+(met.length===1?'cutoff':'cutoffs')+' met';
-  function makeTable(group){
-   return '<table class="options"><thead><tr><th>University & course</th><th>'+year+'</th><th>'+(year==='2025/26'?'2024/25':'2025/26')+'</th><th>My gap</th></tr></thead><tbody>'+group.map(x=>{
-    const gap=x.diff===null?'—':x.diff===0?'Exact':(x.diff>0?'+':'−')+fmt(Math.abs(x.diff)/10000);
-    return '<tr><td>'+degreeLink(x.id+x.k)+'<span>'+label[x.id]+' · '+x.id+x.k+'</span></td><td><b>'+fmt(x.value)+'</b></td><td>'+fmt(x.other)+'</td><td class="'+(x.diff===null?'':x.diff>=0?'positive':'negative')+'">'+gap+'</td></tr>';
-   }).join('')+'</tbody></table>';
+export function latestTwo(releases) {
+  const pair = [...releases].sort((a, b) => a.examYear - b.examYear).slice(-2);
+  if (pair.length !== 2 || pair[0].examYear === pair[1].examYear)
+    throw Error("Two distinct admission cycles are required");
+  return pair;
+}
+
+export function validate(book, release, districts, schools) {
+  if (
+    book.examYear !== release.examYear ||
+    book.year !== release.year ||
+    !Object.keys(book.offerings).length
+  )
+    throw Error("Unexpected admission cycle");
+  for (const [code, row] of Object.entries(book.offerings)) {
+    if (
+      code !== row.course + row.institution ||
+      !schools[row.institution] ||
+      !book.courses[row.course]
+    )
+      throw Error("Invalid offering " + code);
+    for (const district of districts) {
+      const mark = row.cutoffs[district];
+      if (mark !== "NQC" && !/^-?\d+\.\d{4}$/.test(mark))
+        throw Error("Invalid cutoff for " + code + " in " + district);
+    }
   }
-  const groups=new Map();
-  for(const entry of met){
-   if(!groups.has(entry.k))groups.set(entry.k,[]);
-   groups.get(entry.k).push(entry);
-  }
-  function matchRow({id,k,value,diff}){
-   const code=id+k,[kind,text]=programmes[code],areas=text.split('|');
-   const gap=diff===0?'Exact match':'+'+fmt(diff/10000)+' above';
-   return '<div class="matchCourse"><div class="row"><div><h3>'+disciplines[id]+'</h3><div class="uniMeta">'+shortTitles[id]+' · '+code+'</div></div>'+saveButton(code)+'</div>'+
-    '<p class="areas"><strong>'+kind+'</strong> '+areas.slice(0,2).join(' · ')+(areas.length>2?' <b>+'+(areas.length-2)+' more</b>':'')+'</p>'+
-    '<div class="matchFoot"><div><span class="minimum">Cutoff <strong>'+fmt(value)+'</strong></span><span class="gap">'+gap+'</span></div>'+
-    '<button data-detail="'+code+'" class="more" aria-label="View details for '+full(k)+' '+shortTitles[id]+'">View details</button></div></div>';
-  }
-  let html=met.length?'<div class="matchesGrid">'+[...groups].map(([k,entries])=>
-   '<article class="university"><div class="topline">'+emblem(k)+'<div><h2>'+full(k)+'</h2><span class="met">'+icon('check')+entries.length+(entries.length===1?' cutoff met':' cutoffs met')+'</span></div></div>'+
-   entries.map(matchRow).join('')+'</article>').join('')+'</div>':
-   '<p class="empty">Your score was below the published cutoffs for these courses. You can still apply for courses whose entry requirements you meet.</p>';
-  if(above.length||nqc.length)html+='<p class="hint">My gap is your score minus the '+year+' cutoff. The other year is shown for comparison.</p>';
-  if(above.length)html+='<details '+(met.length?'':'open')+'><summary>Above my score ('+above.length+')</summary>'+makeTable(above)+'</details>';
-  if(nqc.length)html+='<details><summary>No numerical cutoff ('+nqc.length+')</summary><p>NQC means “No Qualified Candidates”. These entries are excluded from matches.</p>'+makeTable(nqc)+'</details>';
-  $('results').innerHTML=html;
- }
- form.onsubmit=e=>{
-  e.preventDefault();
-  const raw=$('score').value.trim();
-  if(!/^[+-]?(?:\d+(?:\.\d{1,4})?|\.\d{1,4})$/.test(raw)){
-   $('invalid').hidden=false;$('score').focus();return;
-  }
-  score=Number(raw);$('invalid').hidden=true;
-  $('compareYear').value=$('year').value;
-  course=courses.find(c=>c[0]===$('stream').value);
-  results();
-  location.hash='results';
- };
- function invalidate(){
-  score=null;
-  $('check').href='#check';
-  $('results').replaceChildren();
-  $('invalid').hidden=true;
- }
- $('score').oninput=invalidate;
- $('edit').onclick=()=>{location.hash='check'};
- $('reset').onclick=()=>{$('score').value='';invalidate();location.hash='check'};
- for(const name of ['stream','third','district','year','grade','ol','bsc']){
-  $(name).onchange=()=>{
-   if(name==='third'){$('grade').value='';$('ol').value=''}
-   invalidate();sync();
+  return book;
+}
+
+export async function loadData() {
+  const load = async (name) => {
+    const response = await fetch("data/" + name + ".json");
+    if (!response.ok) throw Error("Unable to load " + name);
+    return response.json();
   };
- }
- sync();
+  const [districts, subjects, schools, campuses, awards, releases, info] =
+    await Promise.all(
+      [
+        "districts",
+        "subjects",
+        "institutions",
+        "campuses",
+        "awards",
+        "releases",
+        "programme-info",
+      ].map(load),
+    );
+  const books = await Promise.all(
+    latestTwo(releases).map(async (release) => ({
+      ...validate(await load(release.file), release, districts.order, schools),
+      release,
+    })),
+  );
+  return {
+    districts: districts.order,
+    subjects,
+    schools,
+    campuses,
+    awards,
+    books,
+    info,
+  };
+}
+
+export const states = {
+  eligible: "Eligible",
+  match: "Subject match",
+  failed: "Ineligible",
+  pending: "Additional information required",
+  test: "Aptitude test required",
+  review: "Official confirmation required",
+  absent: "Not offered",
+};
+export const categories = {
+  both: "Met both historical cutoffs",
+  latest: "Met latest cutoff only",
+  previous: "Met previous cutoff only",
+  above: "Above my score",
+  limited: "Limited historical data",
+  none: "No numerical cutoff",
+  blank: "Score not entered",
+  district: "District not selected",
+};
+export const fmt = (n) =>
+  n == null ? "—" : (n > 0 ? "+" : "") + (n / 10000).toFixed(4);
+
+export function historical(a, b) {
+  const change =
+    a.mark != null && b.mark != null ? scaled(b.mark) - scaled(a.mark) : null;
+  const met = [a, b].map((v) => v.status === "met");
+  let category;
+  if ([a, b].some((v) => v.status === "district_needed")) category = "district";
+  else if (a.mark == null && b.mark == null) category = "none";
+  else if (change === null) category = "limited";
+  else if ([a, b].some((v) => v.status === "score_optional"))
+    category = "blank";
+  else
+    category = met[0]
+      ? met[1]
+        ? "both"
+        : "previous"
+      : met[1]
+        ? "latest"
+        : "above";
+  return { change, category };
+}
+
+function decide(row, report, off, subjectScreen) {
+  if (!row) return { state: "absent", checks: [] };
+  const checks = [
+    ...report.checks.filter(
+      (c) => c.condition !== "Exam year matches rule year",
+    ),
+    ...row.reasons,
+    {
+      condition: "Common General Test ≥ 30% or valid earlier pass",
+      state: report.registration,
+    },
+  ];
+  if (off.testKey)
+    checks.push({
+      condition:
+        off.testKey === "sports-common"
+          ? "Common sports practical"
+          : "Programme aptitude test",
+      state: row.test,
+    });
+  if (
+    row.documents !== "pass" ||
+    row.reasons.some((x) => x.condition.startsWith("O/L"))
+  )
+    checks.push({
+      condition: "Certified O/L evidence ready",
+      state: row.documents,
+    });
+  let state = "eligible";
+  if (row.academic === "fail" || row.test === "fail") state = "failed";
+  else if (
+    row.type === "review" ||
+    checks.some((x) => x.condition === "Confirm stream on result slip")
+  )
+    state = "review";
+  else if (row.test === "review") state = "test";
+  else if (
+    subjectScreen &&
+    row.subjectStatus === "pass" &&
+    report.registration !== "fail"
+  )
+    state = "match";
+  else if (row.readiness !== "pass") state = "pending";
+  return { state, checks };
+}
+
+// Each release is a hypothetical replay of the same grades, never a claim about the student's exam date.
+export function analyse({ books, subjects }, profile = null, district = "") {
+  const reports = books.map((b) =>
+    profile
+      ? evaluate(
+          {
+            ...profile,
+            examYear: b.examYear,
+            tests: profile.practicals?.[b.year] ?? {},
+          },
+          b,
+          subjects,
+        )
+      : null,
+  );
+  const codes = new Set(books.flatMap((b) => Object.keys(b.offerings)));
+  return Array.from(codes, (code) => {
+    const years = books.map((book, i) => {
+      const off = book.offerings[code];
+      const course = off ? book.courses[off.course] : null;
+      const row = reports[i]?.offerings[code];
+      const comparison = row?.comparison ?? compare(book, code, district, null);
+      return {
+        book,
+        off,
+        course,
+        row,
+        comparison,
+        ...decide(row, reports[i], off, profile?.subjectScreen),
+      };
+    });
+    const [old, recent] = years;
+    const current = recent.off ? recent : old;
+    const { course: id, institution: school } = current.off;
+    return {
+      code,
+      id,
+      school,
+      course: current.course,
+      years,
+      latest: recent,
+      state: current.state,
+      ...historical(old.comparison, recent.comparison),
+    };
+  });
+}
+
+export function summary(rows) {
+  const active = rows.filter((x) => x.latest.off);
+  const counted = (y) => y.state === "eligible" || y.state === "match";
+  const eligible = active.filter((x) => counted(x.latest));
+  return {
+    academic: active.filter(
+      (x) => x.latest.row?.academic === "pass" || x.latest.state === "match",
+    ).length,
+    universities: new Set(eligible.map((x) => x.school)).size,
+    both: eligible.filter((x) => x.category === "both" && counted(x.years[0]))
+      .length,
+    latest: eligible.filter((x) => x.latest.comparison.status === "met").length,
+    additional: active.filter((x) => ["test", "pending"].includes(x.state))
+      .length,
+  };
+}
+
+// Ask for evidence only where it could change a result. Test keys are cycle-specific.
+export function extraQuestions(student, book, subjects) {
+  const profile = { ...student, examYear: book.examYear };
+  const report = evaluate({ ...profile, ol: {} }, book, subjects);
+  const actual = evaluate(profile, book, subjects);
+  const tests = new Map(),
+    ol = new Set();
+  for (const [code, off] of Object.entries(book.offerings)) {
+    const course = book.courses[off.course];
+    if (report.offerings[code].subjectStatus === "fail") continue;
+    for (const key of Object.keys(course.requirements.ol ?? {})) ol.add(key);
+    if (
+      course.requirements.mathAlternative &&
+      report.offerings[code].reasons.some(
+        (reason) =>
+          reason.condition.includes("or A/L Mathematics") &&
+          reason.state !== "pass",
+      )
+    )
+      ol.add("math");
+    if (off.testKey && actual.offerings[code].subjectStatus !== "fail")
+      tests.set(
+        off.testKey,
+        off.testKey === "sports-common"
+          ? "Shared sports practical"
+          : course.title,
+      );
+  }
+  return { tests, ol };
+}
+export function needsEarlierResult(student, book, subjects) {
+  return (
+    evaluate(
+      { ...student, examYear: book.examYear, priorValidCGP: false, z: null },
+      book,
+      subjects,
+    ).registration !== "pass"
+  );
 }

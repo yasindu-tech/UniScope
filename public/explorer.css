@@ -170,3 +170,17 @@ footer .wrap{flex-direction:column;gap:5px;text-align:center;line-height:1.5}
 .order select{font-size:.9rem}
 #detail .topline h3{font-size:.98rem}
 }
+
+#language { padding: 9px 13px; border: 1px solid #57708a; white-space: nowrap; }
+/* Negative tracking breaks Sinhala letter shaping. */
+:lang(si) { letter-spacing: normal !important; }
+h1:lang(si) { line-height: 1.3 !important; }
+@media (max-width: 420px) {
+  :lang(si) header .wrap { grid-template-columns: minmax(0, 1fr) auto auto; }
+  :lang(si) .nav { font-size: 0.7rem; }
+  :lang(si) .actions { gap: 2px; }
+  :lang(si) .brand { font-size: 1.1rem; }
+  :lang(si) #source { padding: 8px 4px; }
+  :lang(si) #language { padding: 7px 8px; font-size: 0.8rem; }
+  :lang(si) #saved span { font-size: 0; }
+}

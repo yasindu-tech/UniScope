@@ -1,4 +1,4 @@
-const programmes = {
+export const programmes = {
   "102C": [
     "Specializations",
     "Mechatronics Technology|Automobile Technology|Polymer Processing Technology|Construction and Building Services Technology|Energy and Environmental Technology|Geotechnology",
